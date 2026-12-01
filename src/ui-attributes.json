@@ -1442,7 +1442,7 @@
       "setIn": ["page"],
       "setBy": "writer",
       "type": "string",
-      "description": "Home page (role home): text of the licensing link on the self-managed card. Defaults to Licenses and editions.",
+      "description": "Home page (role home): text of the licensing link on the self-managed card. Defaults to Redpanda Licenses and Enterprise Features, the target page title.",
       "readBy": ["src/partials/home.hbs"]
     },
     "page-product-self-managed-license-text": {
