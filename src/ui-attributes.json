@@ -1438,6 +1438,20 @@
       "description": "Home page (role home): self-managed product card description.",
       "readBy": ["src/partials/home.hbs"]
     },
+    "page-product-self-managed-license-link-text": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "string",
+      "description": "Home page (role home): text of the licensing link on the self-managed card. Defaults to Redpanda Licenses and Enterprise Features, the target page title.",
+      "readBy": ["src/partials/home.hbs"]
+    },
+    "page-product-self-managed-license-text": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "string",
+      "description": "Home page (role home): optional licensing line under the self-managed card description. Hidden when unset.",
+      "readBy": ["src/partials/home.hbs"]
+    },
     "page-product-self-managed-title": {
       "setIn": ["page"],
       "setBy": "writer",
@@ -1515,6 +1529,14 @@
       "type": "resource-id",
       "format": "An Antora resource ID (for example streaming:get-started:quick-start.adoc), a root-relative path, or an absolute URL. Resolved by the resolve-resource helper, which logs a warning when the target does not exist.",
       "description": "Home page (role home): Self-Managed docs link.",
+      "readBy": ["src/partials/home.hbs"]
+    },
+    "page-self-managed-license": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "resource-id",
+      "format": "An Antora resource ID (for example streaming:get-started:quick-start.adoc), a root-relative path, or an absolute URL. Resolved by the resolve-resource helper, which logs a warning when the target does not exist.",
+      "description": "Home page (role home): licensing link target on the self-managed card.",
       "readBy": ["src/partials/home.hbs"]
     },
     "page-self-managed-home": {
