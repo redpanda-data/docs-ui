@@ -35,6 +35,7 @@ const resolveResourceHelper = require(path.join(ROOT, 'src/helpers/resolve-resou
 Handlebars.registerHelper('or', require(path.join(ROOT, 'src/helpers/or.js')))
 Handlebars.registerHelper('and', require(path.join(ROOT, 'src/helpers/and.js')))
 Handlebars.registerHelper('eq', require(path.join(ROOT, 'src/helpers/eq.js')))
+Handlebars.registerHelper('ne', require(path.join(ROOT, 'src/helpers/ne.js')))
 Handlebars.registerHelper('concat', (...args) => args.slice(0, -1).join(''))
 Handlebars.registerHelper('resolve-resource', function (resource, opts) {
   return resolveResourceHelper(resource, opts)
@@ -282,8 +283,11 @@ test('the macro tooltip off switches become meta tags', () => {
   const block = slice('{{!-- Opt-outs for the inline macro tooltips', '<meta itemprop="datePublished"')
   const template = Handlebars.compile(block)
   for (const family of ['bloblang', 'connect', 'rpk']) {
-    const page = { attributes: { [`disable-${family}-tooltips`]: 'true' } }
-    assert.deepEqual(metas(template({ page })), { [`disable-${family}-tooltips`]: 'true' })
+    // :page-disable-<family>-tooltips: with no value is '' in page.attributes.
+    for (const value of ['true', '']) {
+      const page = { attributes: { [`disable-${family}-tooltips`]: value } }
+      assert.deepEqual(metas(template({ page })), { [`disable-${family}-tooltips`]: 'true' }, `value ${JSON.stringify(value)}`)
+    }
   }
   assert.deepEqual(metas(template({ page: { attributes: {} } })), {})
 })

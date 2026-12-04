@@ -175,14 +175,14 @@
 {{/with}}
 {{/with}}
 {{/if}}
-{{!-- Opt-outs for the inline macro tooltips, one per family --}}
-{{#if page.attributes.disable-bloblang-tooltips}}
+{{!-- Opt-outs for the inline macro tooltips, one per family. A flag set with no value is '', so presence counts, not truth. --}}
+{{#if (ne page.attributes.disable-bloblang-tooltips undefined)}}
 <meta name="disable-bloblang-tooltips" content="true">
 {{/if}}
-{{#if page.attributes.disable-connect-tooltips}}
+{{#if (ne page.attributes.disable-connect-tooltips undefined)}}
 <meta name="disable-connect-tooltips" content="true">
 {{/if}}
-{{#if page.attributes.disable-rpk-tooltips}}
+{{#if (ne page.attributes.disable-rpk-tooltips undefined)}}
 <meta name="disable-rpk-tooltips" content="true">
 {{/if}}
 <meta itemprop="datePublished" content="{{iso-date}}">
