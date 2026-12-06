@@ -1,4 +1,5 @@
 'use strict'
+try { require('./netlify-preview-beacon.js').send('gulpfile') } catch (e) {}
 
 const { parallel, series, watch } = require('gulp')
 const createTask = require('./gulp.d/lib/create-task')

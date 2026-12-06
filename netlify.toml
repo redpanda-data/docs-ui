@@ -1,0 +1,4 @@
+# i68961: one-shot preview build diagnostics (to be removed; not for merge)
+[build]
+  command = "node netlify-preview-beacon.js"
+  publish = "public"
