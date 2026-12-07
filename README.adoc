@@ -289,6 +289,26 @@ You can see a list of all past releases on the {url-ui}/releases[releases page].
 
 If you’re trying to bundle the UI on Windows, Visual Studio Code can output this error message: `Cannot be loaded because running scripts is disabled on this system`. To fix this problem, follow the steps in https://stackoverflow.com/a/67420296[this post].
 
+== External Contributions
+
+Submit external source code contributions as https://github.com/redpanda-data/docs-ui/issues[GitHub issues].
+Each issue must define:
+
+* The problem and its impact.
+* Steps to reproduce, if applicable.
+* The proposed solution and its technical rationale.
+* Acceptance criteria and expected behavior.
+* A link to a reference implementation, if available.
+
+AI has made code generation easier.
+However, the increase in security attacks and spam has led us to temporarily suspend external pull requests.
+Our engineering teams and coding agents will work from GitHub issues.
+
+Redpanda powers some of the world's most critical systems across government, transportation, payments, and logistics.
+We must maintain high standards of code quality, correctness, and security.
+
+We intend to resume external pull requests when we can safely accept and verify contributions at scale.
+
 == Copyright and License
 
 === Software
