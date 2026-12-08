@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/redpanda-data/benthos/v4 v4.86.0
-	github.com/redpanda-data/connect/v4 v4.121.0
+	github.com/redpanda-data/connect/v4 v4.122.0
 )
 
 require (
