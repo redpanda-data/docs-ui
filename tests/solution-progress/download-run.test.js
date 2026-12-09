@@ -193,6 +193,28 @@ test('a second click hides the command, and a third shows it again without a new
   assert.equal(posts(), 1, 'the link still has time left, so no second request')
 })
 
+test('switching platform updates the command on show, and the kept one, without a new link', async () => {
+  const r = run({ downloadRun: true, signedIn: true, hint: 'true', fetch: ok() })
+  const posts = () => r.calls.fetch.filter((c) => c.url === '/solutions/download-link').length
+  const note = () => r.els.runOutput.querySelector('.sol-download-run-note').children[0].textContent
+  r.els.runButton.dispatch('click')
+  await r.flush()
+  assert.match(commandText(r), / && make up$/)
+  r.api.setPref('platform', 'kubernetes')
+  assert.equal(r.els.runOutput.hidden, false)
+  assert.equal(commandText(r), 'curl -fsSL "' + URL_OK + '" -o demo.zip && unzip -q demo.zip && cd demo && make k8s-up')
+  assert.match(note(), /kind, Helm, kubectl/)
+  // Hidden: the kept command follows the platform too.
+  r.els.runButton.dispatch('click')
+  r.api.setPref('platform', 'local')
+  assert.equal(r.els.runOutput.hidden, true, 'a platform change does not reopen a hidden command')
+  r.els.runButton.dispatch('click')
+  await r.flush()
+  assert.match(commandText(r), / && make up$/)
+  assert.doesNotMatch(note(), /kubectl/)
+  assert.equal(posts(), 1, 'the link is the same for every platform')
+})
+
 test('after a failure the next click tries again rather than hiding the message', async () => {
   let n = 0
   const r = run({

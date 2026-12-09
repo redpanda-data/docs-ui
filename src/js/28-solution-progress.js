@@ -619,6 +619,7 @@
     persistStore(store)
     markDirty()
     scheduleSync()
+    if (name === 'platform') refreshRunPlatform()
     return true
   }
 
@@ -1208,7 +1209,8 @@
   // The command on show, so a second click hides it and a third shows it
   // again without minting a new link while that link still has time left
   // (it works for ten minutes; reuse it for eight, so a copied command has
-  // two minutes to run). Reset when the platform changes.
+  // two minutes to run). A platform change swaps the make target on the
+  // same link (refreshRunPlatform).
   var RUN_REUSE_MS = 8 * 60 * 1000
   var runShown = null
   var runOpen = false
@@ -1225,6 +1227,17 @@
   function runCommand (url, platform) {
     return 'curl -fsSL "' + url + '" -o ' + solutionId + '.zip && unzip -q ' + solutionId + '.zip && cd ' +
       solutionId + ' && make ' + (platform === 'kubernetes' ? 'k8s-up' : 'up')
+  }
+
+  // The reader picked another platform tab: the command on show, or kept for
+  // the next open, gets that platform's make target and note. The link is the
+  // same for every platform, so no new one is minted.
+  function refreshRunPlatform () {
+    if (!runShown) return
+    var platform = runPlatform()
+    if (platform === runShown.platform) return
+    runShown = { url: runShown.url, command: runCommand(runShown.url, platform), platform: platform, at: runShown.at }
+    if (runOpen) showRunCommand($('[data-sol-download-run-output]'), runShown.command, platform)
   }
 
   function clearChildren (el) {
@@ -1362,8 +1375,10 @@
         track('solution_download_error', baseProps({ error: result.error, kind: 'run' }))
         return
       }
+      // The reader may have switched platform tab while the link was minted.
+      platform = runPlatform()
       var command = runCommand(result.url, platform)
-      runShown = { command: command, platform: platform, at: now() }
+      runShown = { url: result.url, command: command, platform: platform, at: now() }
       showRunCommand(out, command, platform)
       setRunOpen(button, out, true)
       track('solution_download', baseProps({ source: 'click', kind: 'run', platform: platform }))
