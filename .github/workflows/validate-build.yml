@@ -109,6 +109,20 @@ jobs:
         run: npm run test:solution-code-fold
       - name: Test Solutions industry and use-case filtering
         run: npm run test:solution-facets
+      - name: Test Solutions complete-source blocks
+        run: npm run test:solution-complete-source
+      - name: Test the Solutions sticky rail offset
+        run: npm run test:solution-rail
+      - name: Test Ask AI chat modes
+        run: npm run test:chat-modes
+      - name: Test the Solutions quiz
+        run: npm run test:solution-quiz
+      - name: Test the Solutions productionize card
+        run: npm run test:solution-productionize
+      - name: Test the Solutions outcome diagram
+        run: npm run test:solution-outcome
+      - name: Test the Solutions prompt evals harness
+        run: npm run test:eval-solutions-prompts
       - name: Test every Handlebars template parses
         run: npm run test:template-syntax
       - name: Test the UI attribute manifest matches the templates
