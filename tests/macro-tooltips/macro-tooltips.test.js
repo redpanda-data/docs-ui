@@ -170,6 +170,39 @@ test('Connect: component name, type, status and summary; fields with path, type,
   assert.match(tls, /^tls\.enabled : bool Whether to enable TLS for secure connections\. Default: false/)
 })
 
+test('Connect: a link the published data carries as <a href> HTML shows as its text', async () => {
+  // preview-src/_data/connect.json keeps the AsciiDoc macros of the source
+  // copy. The file the site serves has them converted to anchors. Both texts
+  // are copied from connect-4.122.0.json as served: the outputs/cache summary
+  // and the buffers/memory batch_policy.check description.
+  const data = JSON.parse(FIXTURES['/data/connect-4.115.1.json'])
+  data.outputs.push({
+    name: 'cache',
+    type: 'output',
+    status: 'stable',
+    summary: 'Stores each message in a <a href="/connect/components/caches/about/">cache</a>.',
+    config: {
+      children: [{
+        name: 'check',
+        type: 'string',
+        kind: 'scalar',
+        description: 'A <a href="/connect/guides/bloblang/about/">Bloblang query</a> that returns a boolean value indicating whether a message should end a batch.',
+      }],
+    },
+  })
+  const fixtures = { ...FIXTURES, '/data/connect-4.115.1.json': JSON.stringify(data) }
+  const body = [
+    '<a href="/connect/components/outputs/cache/" class="xref page"><code class="connect-component" data-connect-component="outputs/cache">cache</code> output</a>',
+    '<a href="/connect/components/outputs/cache/#check" class="xref page"><code class="connect-component" data-connect-component="outputs/cache" data-connect-field="check">check</code></a>',
+  ].map((m) => `<p>${m}</p>`).join('')
+  const { page, instances } = await decorate({ body, fixtures })
+  await page.close()
+  assert.equal(instances.length, 2)
+  for (const i of instances) assert.doesNotMatch(i.html, /&lt;|&gt;|href="\/connect\/(?:components\/caches|guides)/, 'no escaped tag and no link from the data')
+  assert.equal(textOf(byText(instances, 'cache output').html), 'cache output Stores each message in a cache. View full documentation ->')
+  assert.match(textOf(byText(instances, 'check').html), /^check : string A Bloblang query that returns a boolean value indicating whether a message should end a batch\. Field of the cache output/)
+})
+
 test('rpk: command usage and description; flag, shorthand, type, default and description', async () => {
   const { page, instances } = await decorate({ body: `<p>${MARKUP.topicCreate}</p><p>${MARKUP.partitions}</p><p>${MARKUP.profile}</p>` })
   await page.close()

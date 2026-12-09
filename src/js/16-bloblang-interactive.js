@@ -469,8 +469,11 @@
     // Connect and rpk descriptions are AsciiDoc. A link inside a tooltip
     // would point at a page the description was written for, not this one,
     // so xref:, link: and URL macros, and <<id,text>> references, render as
-    // their text.
+    // their text. The published Connect data carries the same links already
+    // converted to <a href> HTML, which is escaped by now, so those render as
+    // their text too.
     const linked = escaped
+      .replace(/&lt;a\s(?:(?!&gt;)[\s\S])*&gt;([\s\S]*?)&lt;\/a&gt;/g, '$1')
       .replace(/\bxref:([^\s[\]]+)\[([^\]]*)\]/g, (m, target, label) => label || target.replace(/^.*[:/]/, '').replace(/\.adoc(#.*)?$/, ''))
       .replace(/\b(?:link:)?((?:https?:\/\/|mailto:)[^\s[\]]+)\[([^\]]*)\]/g, (m, url, label) => label.replace(/\^$/, '') || url)
       .replace(/\blink:([^\s[\]]+)\[([^\]]*)\]/g, (m, url, label) => label.replace(/\^$/, '') || url)
