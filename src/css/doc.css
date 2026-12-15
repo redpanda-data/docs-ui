@@ -1145,16 +1145,22 @@ html[data-theme="dark"] .listingblock .title {
   image-rendering: auto;
   /* Isolate image rendering to improve performance */
   contain: layout style;
-  /* Reserve 16:9 until the image loads, then use its natural aspect ratio.
-     Not every image gets width/height attributes: 15-optimize-images.js skips
-     the ones lazy-images.js marks loading="lazy" at build time. */
-  aspect-ratio: auto 16 / 9;
 }
 
-/* Once image loads, use its natural aspect ratio */
-.doc .imageblock img[width][height],
-.doc .image > img[width][height] {
-  aspect-ratio: auto;
+/* Use 16:9 as a fallback, and the natural aspect ratio once the image loads.
+   An img with both width and height attributes is left out on purpose: the
+   browser maps those attributes to aspect-ratio: auto <width> / <height>, which
+   reserves the image's space before it loads, and any aspect-ratio set here
+   would override that. Not every img gets the attributes:
+   15-optimize-images.js skips the ones lazy-images.js marks loading="lazy" at
+   build time. */
+.doc .imageblock img:not([width][height]),
+.doc .imageblock object,
+.doc .imageblock svg,
+.doc .image > img:not([width][height]),
+.doc .image > object,
+.doc .image > svg {
+  aspect-ratio: auto 16 / 9;
 }
 
 .doc .image:not(.left):not(.right) > img {
