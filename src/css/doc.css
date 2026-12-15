@@ -1145,8 +1145,10 @@ html[data-theme="dark"] .listingblock .title {
   image-rendering: auto;
   /* Isolate image rendering to improve performance */
   contain: layout style;
-  /* Prevent CLS from unsized images - use default aspect ratio */
-  aspect-ratio: 16 / 9;
+  /* Reserve 16:9 until the image loads, then use its natural aspect ratio.
+     Not every image gets width/height attributes: 15-optimize-images.js skips
+     the ones lazy-images.js marks loading="lazy" at build time. */
+  aspect-ratio: auto 16 / 9;
 }
 
 /* Once image loads, use its natural aspect ratio */
