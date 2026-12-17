@@ -1,0 +1,3 @@
+# Temporary check that CONTEXT reaches the ignore command: skip the preview.
+[build]
+  ignore = '[ "$CONTEXT" = "deploy-preview" ]'
