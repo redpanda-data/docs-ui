@@ -111,6 +111,8 @@ jobs:
         run: npm run test:latest-version-tool
       - name: Test the Ask AI config property lookup
         run: npm run test:property-lookup-tool
+      - name: Test the head meta tags
+        run: npm run test:head-meta
       - name: Cache generated files
         uses: actions/cache@v4
         with:
