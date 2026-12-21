@@ -10,12 +10,14 @@ on:
       - 'src/js/17-bloblang-yaml.js'
       - 'src/js/11-editable-placeholders.js'
       - 'src/js/19-property-tooltips.js'
+      - 'src/js/28-macro-tooltips.js'
       - 'src/css/bloblang-interactive.css'
       - 'src/static/bloblang-docs.json'
       - 'tests/bloblang-playground/**'
       - 'tests/bloblang-interactive/**'
       - 'tests/negative-cache/**'
       - 'tests/property-tooltips/**'
+      - 'tests/macro-tooltips/**'
       - 'tests/callout-preservation/**'
       - 'package.json'
       - 'package-lock.json'
@@ -31,12 +33,14 @@ on:
       - 'src/js/17-bloblang-yaml.js'
       - 'src/js/11-editable-placeholders.js'
       - 'src/js/19-property-tooltips.js'
+      - 'src/js/28-macro-tooltips.js'
       - 'src/css/bloblang-interactive.css'
       - 'src/static/bloblang-docs.json'
       - 'tests/bloblang-playground/**'
       - 'tests/bloblang-interactive/**'
       - 'tests/negative-cache/**'
       - 'tests/property-tooltips/**'
+      - 'tests/macro-tooltips/**'
       - 'tests/callout-preservation/**'
       - 'package.json'
       - 'package-lock.json'
@@ -123,6 +127,8 @@ jobs:
       run: npm run test:negative-cache
     - name: Test Property Tooltips
       run: npm run test:property-tooltips
+    - name: Test Macro Tooltips
+      run: npm run test:macro-tooltips
     - name: Test callout markers survive the Bloblang pass
       run: npm run test:callout-preservation
     - name: Upload playground test results
