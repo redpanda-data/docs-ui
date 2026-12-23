@@ -167,6 +167,7 @@ Press kbd:[Ctrl+C] to stop the preview server and end the continuous build.
 
 You can share a preview of the UI online by submitting a pull request to GitHub.
 The repository is configured to create a deploy preview on Netlify for every pull request.
+Netlify does not build `main`, so `docs-ui.netlify.app` shows an old build and falls further behind. Use a pull request's deploy preview to see current work.
 
 === Package for Use with Antora
 
