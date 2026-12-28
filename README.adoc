@@ -167,6 +167,7 @@ Press kbd:[Ctrl+C] to stop the preview server and end the continuous build.
 
 You can share a preview of the UI online by submitting a pull request to GitHub.
 The repository is configured to create a deploy preview on Netlify for every pull request.
+Netlify does not build `main`, so `docs-ui.netlify.app` shows an old build and falls further behind. Use a pull request's deploy preview to see current work.
 
 === Package for Use with Antora
 
@@ -262,6 +263,22 @@ The exceptions include the layout, role, title, contents, and, in the case of ho
 
 For information about what goes in the UI model, refer the https://docs.antora.org/antora-ui-default/templates/[Handlebars templates page] in the Antora documentation.
 
+=== Page Attributes the UI Reads
+
+`src/ui-attributes.json` lists every AsciiDoc attribute that the templates, helpers, and scripts read.
+Each entry gives the attribute's type, its allowed values or format, where it is set (page, component, or site), who sets it (a writer, an extension, or Antora), any cautions, and the files that read it in `readBy`.
+Keys are the names a writer types: `page-*` attributes in a page header, and component attributes in `antora.yml`.
+A `+{n}+` in a key stands for each number in the entry's `range`.
+
+When you add, rename, or remove an attribute read, update the manifest in the same change.
+`npm run test:ui-attributes` scans the layouts, partials, helpers, and `src/js`, and fails when the UI reads an attribute the manifest does not declare, when the manifest declares an attribute nothing reads, or when a `readBy` list is out of date.
+The scanner finds the read patterns listed at the top of `tests/ui-attributes/scan-attribute-reads.js`, such as `page.attributes.X` and `{{#with page.attributes}}` blocks. A read written another way, such as through `doc.attributes`, is not found, so use one of those patterns or add the new one to the scanner.
+The `validate-build` workflow runs this test on every pull request to `main` and on every push to `main`.
+
+The build copies the manifest into the root of the UI bundle, and each release attaches it as a separate asset at https://github.com/redpanda-data/docs-ui/releases/latest/download/ui-attributes.json.
+Antora does not read it.
+It is for editor tooling, such as the docs language server, that checks page attributes as a writer types them.
+
 == Integrations
 
 === Algolia Search
@@ -283,11 +300,32 @@ This project provides a GitHub Action that fully automates the release.
 
 Whenever you push a new tag to this repository, the GitHub Action will generate a new release and bundle the UI before publishing the bundle to the releases section of the repository on GitHub.
 The bundle can then be downloaded using a unique URL, accessible from the release page.
+Each release also attaches `ui-attributes.json`, the manifest of the attributes the UI reads. See <<page-attributes-the-ui-reads>>.
 You can see a list of all past releases on the {url-ui}/releases[releases page].
 
 == Troubleshooting
 
 If you’re trying to bundle the UI on Windows, Visual Studio Code can output this error message: `Cannot be loaded because running scripts is disabled on this system`. To fix this problem, follow the steps in https://stackoverflow.com/a/67420296[this post].
+
+== External Contributions
+
+Submit external source code contributions as https://github.com/redpanda-data/docs-ui/issues[GitHub issues].
+Each issue must define:
+
+* The problem and its impact.
+* Steps to reproduce, if applicable.
+* The proposed solution and its technical rationale.
+* Acceptance criteria and expected behavior.
+* A link to a reference implementation, if available.
+
+AI has made code generation easier.
+However, the increase in security attacks and spam has led us to temporarily suspend external pull requests.
+Our engineering teams and coding agents will work from GitHub issues.
+
+Redpanda powers some of the world's most critical systems across government, transportation, payments, and logistics.
+We must maintain high standards of code quality, correctness, and security.
+
+We intend to resume external pull requests when we can safely accept and verify contributions at scale.
 
 == Copyright and License
 

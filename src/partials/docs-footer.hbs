@@ -31,6 +31,8 @@
       <nav class="docs-footer-links" aria-label="Legal">
         <a class="docs-footer-link" href="https://redpanda.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>
         <a class="docs-footer-link" href="https://redpanda.com/legal/terms-of-service" target="_blank" rel="noopener noreferrer">Terms</a>
+        {{!-- Absolute on purpose: this footer is also compiled into the API docs widget, where resource IDs don't resolve. Previews link to production. --}}
+        <a class="docs-footer-link" href="https://docs.redpanda.com/streaming/current/get-started/licensing/overview/">Licensing</a>
         <a class="docs-footer-link" href="https://status.redpanda.com" target="_blank" rel="noopener noreferrer">Status</a>
         <a class="docs-footer-link" href="https://trust.redpanda.com" target="_blank" rel="noopener noreferrer">Trust</a>
         <a class="docs-footer-link" data-onetrust="true" href="#">Cookie preferences</a>

@@ -56,4 +56,3 @@ jobs:
           body: |
             This PR updates the Go modules for the Bloblang playground Wasm code.
           labels: auto-docs
-          reviewers: JakeSCahill
