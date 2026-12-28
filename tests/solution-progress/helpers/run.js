@@ -338,6 +338,7 @@ function run (options) {
       isUiPreview: o.isUiPreview === true,
       __KAPA_LOGIN_URL: o.kapaLoginUrl,
       location: {
+        origin: o.origin || 'https://docs.example.com',
         pathname: o.pathname || (o.page === 'step' ? stepUrl(o.stepId) : '/solutions/' + o.solutionId + '/'),
         search: o.search,
         hash: '',

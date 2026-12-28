@@ -1199,6 +1199,11 @@
   // or expand ($, `, \) matches, and the slug is an ID_RE id. Never piped to
   // a shell.
   var RUN_URL_RE = /^https?:\/\/[A-Za-z0-9.-]+(?::\d+)?\/solutions\/get\/[a-z0-9][a-z0-9-]*\/v[0-9][0-9A-Za-z.+-]*\/\d{1,12}\/[A-Za-z0-9_-]{22}$/
+  // docs-site mints the link on the origin it was asked on, and signs that
+  // origin, so a link for any other host is never one of ours.
+  function isRunUrl (value) {
+    return isString(value) && RUN_URL_RE.test(value) && value.indexOf(window.location.origin + '/solutions/get/') === 0
+  }
   // tabs.js keeps the platform tab's label here (34-solution-platform.js).
   var TAB_PLATFORM_KEY = 'preferred-tab-platform'
   var RUN_ERRORS = {
@@ -1356,7 +1361,7 @@
       if (res.status === 401) return { signin: true }
       if (!res.ok) return { error: res.status === 429 ? 'rate_limited' : 'failed' }
       return res.json().then(function (data) {
-        return data && isString(data.url) && RUN_URL_RE.test(data.url) ? { url: data.url } : { error: 'failed' }
+        return data && isRunUrl(data.url) ? { url: data.url } : { error: 'failed' }
       }, function () { return { error: 'failed' } })
     }, function () {
       return { error: 'failed' }

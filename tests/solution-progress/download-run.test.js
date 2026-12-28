@@ -63,6 +63,8 @@ test('a URL that could break out of the quotes is refused', async () => {
     'https://docs.example.com/solutions/get/demo/v1.0.0`id`/1763551800/q3Zx9Kd0P1mVtB7wYcRa2Q',
     'https://docs.example.com/solutions/get/eyJhbGciOiJSUzI1NiJ9.eyJzb2wiOiJkZW1vIn0.c2ln',
     'javascript:alert(1)',
+    'https://evil.example.net/solutions/get/demo/v1.0.0/1763551800/q3Zx9Kd0P1mVtB7wYcRa2Q',
+    'https://docs.example.com.evil.net/solutions/get/demo/v1.0.0/1763551800/q3Zx9Kd0P1mVtB7wYcRa2Q',
     'https://docs.example.com/solutions/download?x=1',
   ]) {
     const r = run({ downloadRun: true, signedIn: true, hint: 'true', fetch: ok(bad) })
