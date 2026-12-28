@@ -79,6 +79,13 @@
       "description": "Version tag used to build the property and connector dataset URLs in head metadata. Set by the version-fetcher and set-available-attachment-versions extensions.",
       "readBy": ["src/partials/head-meta.hbs"]
     },
+    "available-rpk-tag": {
+      "setIn": ["component"],
+      "setBy": "extension",
+      "type": "string",
+      "description": "Version tag of the rpk command-tree attachment (rpk-<tag>.json) behind the rpk-json-url meta tag that rpkcmd: tooltips read. When unset, latest-redpanda-tag is used.",
+      "readBy": ["src/partials/head-meta.hbs"]
+    },
     "component-metadata": {
       "setIn": ["component"],
       "setBy": "writer",
@@ -277,7 +284,7 @@
       "setBy": "writer",
       "type": "string",
       "description": "Tooltip text for the beta badge. Defaults to a generic beta notice.",
-      "readBy": ["src/partials/article.hbs"]
+      "readBy": ["src/partials/article.hbs", "src/partials/component-home-v3.hbs"]
     },
     "page-bloblang-samples": {
       "setIn": ["page"],
@@ -660,11 +667,32 @@
       "description": "Landing pages: deployment card name.",
       "readBy": ["src/partials/component-home-v3.hbs", "src/partials/data-platform.hbs"]
     },
+    "page-disable-bloblang-tooltips": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "flag",
+      "description": "Turns off the inline Bloblang function and method tooltips on the page.",
+      "readBy": ["src/partials/head-meta.hbs"]
+    },
+    "page-disable-connect-tooltips": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "flag",
+      "description": "Turns off the inline Connect component tooltips on the page.",
+      "readBy": ["src/partials/head-meta.hbs"]
+    },
     "page-disable-property-tooltips": {
       "setIn": ["page"],
       "setBy": "extension",
       "type": "flag",
       "description": "Turns off property tooltips. Set by the set-available-attachment-versions extension.",
+      "readBy": ["src/partials/head-meta.hbs"]
+    },
+    "page-disable-rpk-tooltips": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "flag",
+      "description": "Turns off the inline rpk command tooltips on the page.",
       "readBy": ["src/partials/head-meta.hbs"]
     },
     "page-eol": {
@@ -1104,15 +1132,15 @@
       "setIn": ["page"],
       "setBy": "writer",
       "type": "string",
-      "description": "Product named in the page-introduced-in badge tooltip, for example Redpanda Connect. Without it the tooltip says \"Introduced in version X.Y.Z\".",
+      "description": "Product named in the page-introduced-in badge tooltip, for example Redpanda Connect. Without it the tooltip says \"Introduced in vX.Y.Z\".",
       "readBy": ["src/partials/article.hbs"]
     },
     "page-is-nearing-eol": {
-      "setIn": ["page"],
+      "setIn": ["page", "component"],
       "setBy": "extension",
       "type": "boolean-string",
-      "description": "Set to true when the version is close to end of life. Shows the nearing-EOL banner.",
-      "readBy": ["src/partials/latest-banner.hbs"]
+      "description": "Set to true when the version is close to end of life. Shows the nearing-EOL banner, and End of life soon in the version selector.",
+      "readBy": ["src/partials/latest-banner.hbs", "src/partials/version-selector.hbs"]
     },
     "page-is-past-eol": {
       "setIn": ["page", "component"],
@@ -1474,6 +1502,20 @@
       "description": "Home page (role home): self-managed product card description.",
       "readBy": ["src/partials/home.hbs"]
     },
+    "page-product-self-managed-license-link-text": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "string",
+      "description": "Home page (role home): text of the licensing link on the self-managed card. Defaults to Redpanda Licenses and Enterprise Features, the target page title.",
+      "readBy": ["src/partials/home.hbs"]
+    },
+    "page-product-self-managed-license-text": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "string",
+      "description": "Home page (role home): optional licensing line under the self-managed card description. Hidden when unset.",
+      "readBy": ["src/partials/home.hbs"]
+    },
     "page-product-self-managed-title": {
       "setIn": ["page"],
       "setBy": "writer",
@@ -1559,6 +1601,14 @@
       "type": "resource-id",
       "format": "An Antora resource ID (for example streaming:get-started:quick-start.adoc), a root-relative path, or an absolute URL. Resolved by the resolve-resource helper, which logs a warning when the target does not exist.",
       "description": "Home page (role home): Self-Managed docs link.",
+      "readBy": ["src/partials/home.hbs"]
+    },
+    "page-self-managed-license": {
+      "setIn": ["page"],
+      "setBy": "writer",
+      "type": "resource-id",
+      "format": "An Antora resource ID (for example streaming:get-started:quick-start.adoc), a root-relative path, or an absolute URL. Resolved by the resolve-resource helper, which logs a warning when the target does not exist.",
+      "description": "Home page (role home): licensing link target on the self-managed card.",
       "readBy": ["src/partials/home.hbs"]
     },
     "page-self-managed-home": {

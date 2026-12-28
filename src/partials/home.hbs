@@ -142,6 +142,9 @@
               </a>
             </div>
             <p class="home-product-nested-card-desc">{{page.attributes.product-self-managed-desc}}</p>
+            {{#if page.attributes.product-self-managed-license-text}}
+            <p class="home-product-nested-card-desc">{{page.attributes.product-self-managed-license-text}}{{#if page.attributes.self-managed-license}} <a href="{{{relativize (resolve-resource page.attributes.self-managed-license)}}}">{{#if page.attributes.product-self-managed-license-link-text}}{{page.attributes.product-self-managed-license-link-text}}{{else}}Redpanda Licenses and Enterprise Features{{/if}}</a>.{{/if}}</p>
+            {{/if}}
 
             <div class="home-product-sub-cards">
               {{!-- Streaming --}}

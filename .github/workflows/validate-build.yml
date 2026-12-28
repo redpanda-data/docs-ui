@@ -89,6 +89,8 @@ jobs:
         run: npm run test:tooltip-touch
       - name: Test only one tooltip opens at a time
         run: npm run test:tooltip-single-open
+      - name: Test tooltip accessibility rules
+        run: npm run test:tooltip-a11y
       - name: Test Ask AI bundle loads on demand
         run: npm run test:lazy-askai
       - name: Test collapsed nav buckets stay out of the DOM
@@ -107,6 +109,20 @@ jobs:
         run: npm run test:solution-code-fold
       - name: Test Solutions industry and use-case filtering
         run: npm run test:solution-facets
+      - name: Test Solutions complete-source blocks
+        run: npm run test:solution-complete-source
+      - name: Test the Solutions sticky rail offset
+        run: npm run test:solution-rail
+      - name: Test Ask AI chat modes
+        run: npm run test:chat-modes
+      - name: Test the Solutions quiz
+        run: npm run test:solution-quiz
+      - name: Test the Solutions productionize card
+        run: npm run test:solution-productionize
+      - name: Test the Solutions outcome diagram
+        run: npm run test:solution-outcome
+      - name: Test the Solutions prompt evals harness
+        run: npm run test:eval-solutions-prompts
       - name: Test every Handlebars template parses
         run: npm run test:template-syntax
       - name: Test the UI attribute manifest matches the templates
@@ -121,6 +137,8 @@ jobs:
         run: npm run test:latest-version-tool
       - name: Test the Ask AI config property lookup
         run: npm run test:property-lookup-tool
+      - name: Test the head meta tags
+        run: npm run test:head-meta
       - name: Cache generated files
         uses: actions/cache@v4
         with:

@@ -10,13 +10,18 @@ on:
       - 'src/js/17-bloblang-yaml.js'
       - 'src/js/11-editable-placeholders.js'
       - 'src/js/19-property-tooltips.js'
+      - 'src/js/28-macro-tooltips.js'
       - 'src/css/bloblang-interactive.css'
       - 'src/static/bloblang-docs.json'
       - 'tests/bloblang-playground/**'
       - 'tests/bloblang-interactive/**'
       - 'tests/negative-cache/**'
       - 'tests/property-tooltips/**'
+      - 'tests/macro-tooltips/**'
       - 'tests/callout-preservation/**'
+      - 'tests/code-placeholders/**'
+      - 'tests/solution-platform/**'
+      - 'src/js/34-solution-platform.js'
       - 'package.json'
       - 'package-lock.json'
       - 'gulpfile.js'
@@ -31,13 +36,18 @@ on:
       - 'src/js/17-bloblang-yaml.js'
       - 'src/js/11-editable-placeholders.js'
       - 'src/js/19-property-tooltips.js'
+      - 'src/js/28-macro-tooltips.js'
       - 'src/css/bloblang-interactive.css'
       - 'src/static/bloblang-docs.json'
       - 'tests/bloblang-playground/**'
       - 'tests/bloblang-interactive/**'
       - 'tests/negative-cache/**'
       - 'tests/property-tooltips/**'
+      - 'tests/macro-tooltips/**'
       - 'tests/callout-preservation/**'
+      - 'tests/code-placeholders/**'
+      - 'tests/solution-platform/**'
+      - 'src/js/34-solution-platform.js'
       - 'package.json'
       - 'package-lock.json'
       - 'gulpfile.js'
@@ -123,8 +133,14 @@ jobs:
       run: npm run test:negative-cache
     - name: Test Property Tooltips
       run: npm run test:property-tooltips
+    - name: Test Macro Tooltips
+      run: npm run test:macro-tooltips
     - name: Test callout markers survive the Bloblang pass
       run: npm run test:callout-preservation
+    - name: Test placeholders and callouts in code blocks
+      run: npm run test:code-placeholders
+    - name: Test the Solutions platform tabs
+      run: npm run test:solution-platform
     - name: Upload playground test results
       uses: actions/upload-artifact@v4
       if: always()
