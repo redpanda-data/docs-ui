@@ -109,6 +109,20 @@ output:
 </div>
 </div>
 
+<!-- Block G: callouts as Asciidoctor emits them with the icons attribute
+     unset, which is how docs.redpanda.com is built. The marker is a <b> with
+     no data-value. The restoration observer could not recognize its own work
+     on that shape and looped forever, freezing the page. -->
+<div class="listingblock" id="block-g">
+<div class="content">
+<pre class="highlight"><code class="language-bash" data-lang="bash">helm repo add jetstack https://charts.jetstack.io
+helm install cert-manager jetstack/cert-manager \
+  --version v1.17.2 \ <b class="conum">(1)</b>
+  --set crds.enabled=true <b class="conum">(2)</b>
+  --namespace cert-manager</code></pre>
+</div>
+</div>
+
 </article>
 <script src="/src/js/vendor/prism/prism-core.js"></script>
 <script src="/src/js/vendor/prism/prism-bloblang.js"></script>

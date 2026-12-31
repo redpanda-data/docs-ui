@@ -14,6 +14,9 @@
  *
  * Block A is the regression. Block B is the negative control: it must still be
  * Bloblang-highlighted, or the fix has simply switched the feature off.
+ *
+ * Block G uses the markup Asciidoctor emits with the icons attribute unset.
+ * When the scripts can't handle it, they loop and the page never loads.
  */
 const puppeteer = require('puppeteer')
 const express = require('express')
@@ -50,7 +53,11 @@ async function main () {
     await page.setViewport({ width: 900, height: 800 })
     const pageErrors = []
     page.on('pageerror', (e) => pageErrors.push(String(e)))
-    await page.goto(`http://127.0.0.1:${port}/fixture.html`, { waitUntil: 'load' })
+    try {
+      await page.goto(`http://127.0.0.1:${port}/fixture.html`, { waitUntil: 'load', timeout: 20000 })
+    } catch (e) {
+      throw new Error(`the fixture never finished loading; a script is probably looping on a callout (${e.message})`)
+    }
 
     // Prism highlights near-viewport blocks on DOMContentLoaded; the Bloblang
     // pass runs in a requestIdleCallback after Prism's "complete" hook. Scroll
@@ -92,13 +99,14 @@ async function main () {
         d: read('block-d'),
         e: read('block-e'),
         f: read('block-f'),
+        g: read('block-g'),
       }
     })
 
     check('no uncaught page errors', pageErrors.length === 0, pageErrors.join('; '))
     console.log(
       '  INFO  bloblang-highlighted: ' +
-        ['a', 'b', 'c', 'd', 'e', 'f'].map((k) => k.toUpperCase() + '=' + result[k].bloblang).join(' ')
+        ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((k) => k.toUpperCase() + '=' + result[k].bloblang).join(' ')
     )
 
     // --- Block A: the regression ---
@@ -196,6 +204,17 @@ async function main () {
       `lines ${JSON.stringify(f.byLine)}`
     )
     check('F: no markers lost or spuriously added', f.totalConums === 3, `${f.totalConums} nodes`)
+
+    // --- Block G: markup with the icons attribute unset ---
+    const g = result.g
+    check('G: Prism highlighted the block', g.highlighted)
+    check(
+      'G: callouts in source order, one per line',
+      JSON.stringify(g.byLine) === '[[1],[2]]',
+      `lines ${JSON.stringify(g.byLine)}`
+    )
+    check('G: no duplicate conum nodes', g.totalConums === 2, `${g.totalConums} nodes`)
+    check('G: text markers were converted', !/\(\d\)/.test(g.text), JSON.stringify(g.text))
   } finally {
     await browser.close()
     server.close()
