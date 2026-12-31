@@ -53,6 +53,30 @@ function unnestPlaceholders() {
     return
   }
 
+  // With the `icons` attribute unset, Asciidoctor writes a callout marker as
+  // <b class="conum">(1)</b>. With `icons: font`, it writes
+  // <i class="conum" data-value="1"></i><b>(1)</b>. The rest of this file and
+  // the stylesheet identify a marker by its data-value, so convert the first
+  // form to the second one before anything else runs.
+  function normalizeTextConums() {
+    document.querySelectorAll('code b.conum:not([data-value])').forEach((marker) => {
+      const match = marker.textContent.match(/^\((\d+)\)$/)
+      if (!match) return
+      const conum = document.createElement('i')
+      conum.className = 'conum'
+      conum.setAttribute('data-value', match[1])
+      marker.replaceWith(conum)
+    })
+  }
+
+  // Only a marker with a data-value can be matched to its twin. Without one,
+  // the observer below can't tell that a marker is already in place: it
+  // reinserts the marker, removes it as a duplicate, sees that removal, and
+  // reinserts it again, forever, which freezes the page.
+  function isConum(node) {
+    return node.nodeType === Node.ELEMENT_NODE && node.classList.contains('conum') && node.hasAttribute('data-value')
+  }
+
   // Restore `node` to the position it was removed from within `target`,
   // using the siblings MutationRecord captured at removal time.
   function reinsertConum(target, node, previousSibling, nextSibling) {
@@ -78,7 +102,7 @@ function unnestPlaceholders() {
         mutations.forEach((mutation) => {
           // Check for removed nodes that are conum elements
           mutation.removedNodes.forEach((removedNode) => {
-            if (removedNode.nodeType === Node.ELEMENT_NODE && removedNode.classList.contains('conum')) {
+            if (isConum(removedNode)) {
               // Only reinsert if it was actually removed and not reinserted elsewhere
               if (!mutation.target.querySelector(`i.conum[data-value="${removedNode.getAttribute('data-value')}"]`)) {
                 // Put it back where it was. A plain appendChild sends the
@@ -93,7 +117,7 @@ function unnestPlaceholders() {
           })
           // Optionally, check for added nodes to ensure conum elements were correctly reinserted
           mutation.addedNodes.forEach((addedNode) => {
-            if (addedNode.nodeType === Node.ELEMENT_NODE && addedNode.classList.contains('conum')) {
+            if (isConum(addedNode)) {
               // A genuine minting bug lands a duplicate directly beside its
               // twin -- that was the shape the removed <b>(N)</b> fallback
               // used to produce in addConumSpans. Repeating the same callout
@@ -121,6 +145,7 @@ function unnestPlaceholders() {
 
   window.addEventListener('DOMContentLoaded', function() {
     try {
+      normalizeTextConums()
       observeCodeBlocksForConumRestoration()
       makePlaceholdersEditable()
       // 10-code-highlight.js owns highlighting (visible blocks now, the rest
